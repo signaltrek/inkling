@@ -208,6 +208,9 @@ public:
   // keeps its public key; false leaves no identity file so begin() generates a
   // fresh one on boot. Does not return (reboots).
   void uiFactoryReset(bool keepIdentity);
+  // Write out anything held back for a lazy save (dirty contacts) right now,
+  // for boards about to lose power - e.g. the Nodara's power key.
+  void uiFlushPending();
   // [mishmesh] true when begin() generated a brand-new identity this boot (no
   // existing identity file) - drives the first-boot onboarding gate.
   bool identityFresh() const { return _identity_fresh; }

@@ -527,6 +527,16 @@ void UITask::tickUnreadReminder() {
 }
 
 void UITask::loop() {
+#ifdef NODARA
+  // [nodara] Power key: the power MCU asked for a shutdown and will cut the
+  // supply shortly. Persist what is normally written lazily (the message index
+  // waits up to 8 s, dirty contacts longer), then power down cleanly.
+  if (board.powerOffRequested()) {
+    _msgStore.saveIndex();
+    the_mesh.uiFlushPending();
+    board.powerOff();   // does not return
+  }
+#endif
   // debounced message-store persistence. Each change pushes the quiet
   // window out, but _msgDirtySince caps total deferral so a continuously-active
   // convo can't starve the write forever (which would lose mark-as-read across a

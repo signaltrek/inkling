@@ -1,0 +1,41 @@
+name: Build Inkling (Radioddity Nodara)
+
+# Builds the Nodara firmwares on every push to a branch, so the port gets a
+# real compile even without a local PlatformIO setup, and leaves the .uf2 /
+# .zip files under the run's artifacts. Also runnable from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - 'variants/nodara/**'
+      - 'boards/nodara.json'
+      - 'examples/companion_radio/**'
+      - 'mishmesh/**'
+      - 'src/**'
+      - '.github/workflows/build-inkling.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone Repo
+        uses: actions/checkout@v6
+
+      - name: Setup Build Environment
+        uses: ./.github/actions/setup-build-environment
+
+      - name: Build Inkling firmware
+        env:
+          MISHMESH_VERSION: v1.7.0-inkling
+        run: >
+          /usr/bin/env bash build.sh build-firmware
+          Nodara_companion_radio_ble_mishmesh
+          Nodara_companion_radio_usb_mishmesh
+          Nodara_repeater
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: inkling-nodara-firmware
+          path: out

@@ -1652,6 +1652,13 @@ int8_t MyMesh::uiTxPowerMax() const { return MAX_LORA_TX_POWER; }
 // [/mishmesh]
 
 // [mishmesh]
+void MyMesh::uiFlushPending() {
+  if (dirty_contacts_expiry) {
+    saveContacts();
+    dirty_contacts_expiry = 0;
+  }
+}
+
 void MyMesh::uiFactoryReset(bool keepIdentity) {
   bool ok = _store->formatFileSystem();          // wipes both filesystems
   if (ok && keepIdentity) {

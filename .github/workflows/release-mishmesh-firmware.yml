@@ -53,6 +53,8 @@ jobs:
           WioTrackerL1Eink_companion_radio_usb_mishmesh
           GAT562_30S_Mesh_Kit_companion_radio_ble_mishmesh
           GAT562_30S_Mesh_Kit_companion_radio_usb_mishmesh
+          Nodara_companion_radio_ble_mishmesh
+          Nodara_companion_radio_usb_mishmesh
 
       - name: Upload Workflow Artifacts
         uses: actions/upload-artifact@v7
