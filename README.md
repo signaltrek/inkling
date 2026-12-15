@@ -1,4 +1,50 @@
 <p align="center">
+  <img src="variants/nodara/inkling-splash.png" alt="Inkling boot screen: MeshCore logo with an octopus and the word inkling" width="500">
+</p>
+
+# Inkling: mishmesh for the Radioddity Nodara
+
+**Inkling** puts [mishmesh](https://github.com/burakcan/MeshCore-mishmesh), the standalone
+on-device interface for [MeshCore](https://github.com/meshcore-dev/MeshCore), on the
+**Radioddity Nodara**: nRF52840, SX1262, 2.13" e-ink, a d-pad plus A and B. You can
+message, browse contacts and change settings with no phone at all.
+
+**[Download the latest release](https://github.com/signaltrek/inkling/releases/latest)**.
+The release page explains which file to use and how to flash it.
+
+| Key | Tap | Hold |
+|---|---|---|
+| ▲ ▼ ◀ ▶ | navigate | fast scroll |
+| **B** | select | extra actions (type a digit, chat options) |
+| **A** | back | backspace, close drawers |
+| **Power** | | ~5 s: power on, or save and power off |
+
+**Quick flash:** with the Nodara off, hold **A** and then **Power** for about 5 s. Plug in
+USB and copy the `.uf2` onto the `Nodara` drive. On macOS, use Terminal
+(`cp file.uf2 /Volumes/Nodara/`). It ends with an "Input/output error": that is just the
+device rebooting after a good write.
+
+**What is different from stock mishmesh:**
+
+- Nodara board support: pin map, the power-button controller, e-ink timing, and no
+  DC/DC converter. See [`variants/nodara`](variants/nodara/README.md).
+- The power button saves state before it shuts down.
+- Sound alerts flash the green LED, since the Nodara has no buzzer.
+- The octopus branding.
+
+Inkling is a fork of mishmesh by Burak Can. All the interface work is his, so if you enjoy
+it, please [support mishmesh](https://ko-fi.com/burak_can). Fork builds leave out
+mishmesh's licensed emoji artwork, so emoji show as placeholder blocks.
+Inkling is maintained by W5KV ([Signal Trek](https://github.com/signaltrek)) under the
+MIT license, the same as mishmesh and MeshCore.
+
+---
+
+*The original mishmesh README follows.*
+
+---
+
+<p align="center">
   <img src="mishmesh/docs/img/logo.png" alt="mishmesh" width="420">
 </p>
 
