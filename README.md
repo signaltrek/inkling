@@ -1,48 +1,164 @@
 <p align="center">
-  <img src="variants/nodara/inkling-splash.png" alt="Inkling boot screen: MeshCore logo with an octopus and the word inkling" width="500">
+  <img src="variants/nodara/img/nodara-device.jpg" alt="A blue Radioddity Nodara showing the MeshCore and Inkling logos on its e-ink screen" width="420">
 </p>
 
-# Inkling: mishmesh for the Radioddity Nodara
+<h1 align="center">Inkling</h1>
 
-**Inkling** puts [mishmesh](https://github.com/burakcan/MeshCore-mishmesh), the standalone
-on-device interface for [MeshCore](https://github.com/meshcore-dev/MeshCore), on the
-**Radioddity Nodara**: nRF52840, SX1262, 2.13" e-ink, a d-pad plus A and B. You can
-message, browse contacts and change settings with no phone at all.
+<p align="center">
+  <b>Phone-free MeshCore messaging for the Radioddity Nodara.</b><br>
+  Read and send messages, browse contacts and change settings with the Nodara's own screen and buttons.
+</p>
 
-**[Download the latest release](https://github.com/signaltrek/inkling/releases/latest)**.
-The release page explains which file to use and how to flash it.
+<p align="center">
+  <a href="https://github.com/signaltrek/inkling/releases/latest"><img src="https://img.shields.io/github/v/release/signaltrek/inkling?label=download&style=for-the-badge&color=2f6fd6" alt="Download the latest release"></a>
+  &nbsp;
+  <a href="#install-in-five-minutes"><img src="https://img.shields.io/badge/install%20guide-5%20minutes-444?style=for-the-badge" alt="Install guide"></a>
+</p>
 
-| Key | Tap | Hold |
+---
+
+## What is this?
+
+The Nodara ships with **Meshtastic**. Inkling replaces it with **[MeshCore](https://github.com/meshcore-dev/MeshCore)** and
+**[mishmesh](https://github.com/burakcan/MeshCore-mishmesh)**, a menu system you drive with the
+Nodara's d-pad and A/B buttons. You don't need a phone to use it. If you do pair a phone, the
+official MeshCore app works too.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="variants/nodara/img/screen-home.jpg" alt="Home screen with the time and date"><br><sub><b>Home:</b> time, date and shortcuts</sub></td>
+    <td align="center" width="50%"><img src="variants/nodara/img/screen-chats.jpg" alt="Chats list showing Public and #bot channels"><br><sub><b>Chats:</b> channels and direct messages</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="variants/nodara/img/screen-menu.jpg" alt="Menu with Messages, Contacts and Advert"><br><sub><b>Apps:</b> everything one button away</sub></td>
+    <td align="center"><img src="variants/nodara/img/screen-toggles.jpg" alt="Quick toggles with Bluetooth connected"><br><sub><b>Toggles:</b> Bluetooth, sound, GPS and more</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="variants/nodara/img/screen-contacts.jpg" alt="Contacts list"><br><sub><b>Contacts:</b> people and repeaters you've heard</sub></td>
+    <td align="center"><img src="variants/nodara/img/screen-splash.jpg" alt="Inkling startup screen with an octopus"><br><sub><b>Startup:</b> say hi to the octopus</sub></td>
+  </tr>
+</table>
+
+---
+
+## Install in five minutes
+
+### What you need
+
+- Your Nodara, **charged**
+- A **USB-C cable that carries data**. Some cables only charge; if nothing shows up, try another cable.
+- A computer: Mac, Windows or Linux. No special software is needed.
+
+### Step 1 · Download the firmware
+
+Go to the **[latest release](https://github.com/signaltrek/inkling/releases/latest)**. Under **Assets**,
+download the file whose name starts with:
+
+```
+Nodara_companion_radio_ble_mishmesh
+```
+
+and ends in **`.uf2`**. That's the right file for almost everyone.
+
+> **Want to be able to go back to Meshtastic?** Before you start, download the Nodara firmware from
+> [Meshtastic's web flasher](https://flasher.meshtastic.org). Keep it somewhere safe.
+
+### Step 2 · Put the Nodara in update mode
+
+1. **Turn the Nodara off.** Hold the power button for about 5 seconds.
+2. **Hold down the A button.**
+3. **While still holding A, hold the power button** for about 5 seconds, then let go of both.
+4. **Plug it into your computer.**
+
+A new drive called **`Nodara`** appears, just like a USB stick. The screen may look frozen
+while it's in update mode. That's normal.
+
+### Step 3 · Copy the file onto the drive
+
+<table>
+  <tr>
+    <th>Windows</th>
+    <th>Linux</th>
+    <th>Mac</th>
+  </tr>
+  <tr valign="top">
+    <td>Open File Explorer and drag the <code>.uf2</code> file onto the <b>Nodara</b> drive.</td>
+    <td>Drag the file onto the <b>Nodara</b> drive in your file manager, or run<br><code>cp ~/Downloads/Nodara_*.uf2 /media/$USER/Nodara/</code></td>
+    <td>Finder often shows a scary but harmless error here, so use <b>Terminal</b> instead:<br><code>cp ~/Downloads/Nodara_*.uf2 /Volumes/Nodara/</code></td>
+  </tr>
+</table>
+
+The drive **disappears by itself** a moment later. That's the Nodara restarting with the new firmware.
+
+> **Saw an error?** On a Mac you'll probably see *"Input/output error"*, *"Device not configured"* or
+> *"Error code -36"*. These are expected. The Nodara restarted before the computer
+> finished tidying up. The update worked.
+
+### Step 4 · Set it up
+
+The octopus appears, then a short **setup wizard** asks for a device name, your radio region, GPS and the time zone.
+Use the d-pad to move, **B** to choose and **A** to go back.
+
+**That's it, you're on the mesh.** 🐙
+
+---
+
+## Using the buttons
+
+| Button | Press | Hold |
 |---|---|---|
-| ▲ ▼ ◀ ▶ | navigate | fast scroll |
-| **B** | select | extra actions (type a digit, chat options) |
-| **A** | back | backspace, close drawers |
-| **Power** | | ~5 s: power on, or save and power off |
+| **▲ ▼ ◀ ▶** | Move around | Scroll faster |
+| **B** | Select / OK | Extra options (type a number, message options) |
+| **A** | Back | Delete a character, close a panel |
+| **Power** | | **About 5 seconds:** turn on, or save and turn off |
 
-**Quick flash:** with the Nodara off, hold **A** and then **Power** for about 5 s. Plug in
-USB and copy the `.uf2` onto the `Nodara` drive. On macOS, use Terminal
-(`cp file.uf2 /Volumes/Nodara/`). It ends with an "Input/output error": that is just the
-device rebooting after a good write.
+From the home screen: **◀** opens Contacts, **▶** opens Messages, **▼** opens the quick toggles
+and **B** opens Apps.
 
-**What is different from stock mishmesh:**
+### Pairing the MeshCore phone app (optional)
 
-- Nodara board support: pin map, the power-button controller, e-ink timing, and no
-  DC/DC converter. See [`variants/nodara`](variants/nodara/README.md).
-- The power button saves state before it shuts down.
-- Sound alerts flash the green LED, since the Nodara has no buzzer.
-- The octopus branding.
+Turn on **Bluetooth** from the toggles screen. In the **MeshCore** app, add a new device and pick
+your Nodara. When the app asks for a PIN, enter **`123456`**.
 
-Inkling is a fork of mishmesh by Burak Can. All the interface work is his, so if you enjoy
-it, please [support mishmesh](https://ko-fi.com/burak_can). Fork builds leave out
-mishmesh's licensed emoji artwork, so emoji show as placeholder blocks.
-Inkling is maintained by W5KV ([Signal Trek](https://github.com/signaltrek)) under the
-MIT license, the same as mishmesh and MeshCore.
+### Good to know
+
+- **The screen keeps its picture when idle.** E-ink holds an image with no power, so the sleep
+  screen costs no battery. Change it under *Settings → Display → Sleep screen*.
+- **No speaker?** The Nodara has no buzzer, so new messages and alarms **flash the green light** instead.
+- **Boxes instead of emoji** are expected. mishmesh's emoji artwork is licensed to its author,
+  so builds like this one leave it out.
 
 ---
 
-*The original mishmesh README follows.*
+## Going back to Meshtastic
+
+Do Step 2 again, then copy the **Meshtastic** `.uf2` you saved onto the drive instead. Nothing is
+permanent, and the update mode can't be overwritten, so you can always switch back and forth.
+
+## Something not right?
+
+| What you see | Try this |
+|---|---|
+| No `Nodara` drive appears | Use a different USB cable (it must carry data), and plug straight into the computer, not a hub. |
+| Screen stays blank after updating | Hold power for 5 s to turn it off, then hold it again for 5 s to turn it on. |
+| It acts strangely after coming from Meshtastic | *Settings → System Info → Factory Reset*. Old Meshtastic settings can confuse the first boot. |
+| A button does nothing | [Open an issue](https://github.com/signaltrek/inkling/issues) and say which one. |
 
 ---
+
+## Credits
+
+Inkling stands on the shoulders of **[MeshCore](https://github.com/meshcore-dev/MeshCore)** and
+**[mishmesh](https://github.com/burakcan/MeshCore-mishmesh)** by Burak Can, who did all the
+on-screen interface work. If you enjoy Inkling, please
+**[support mishmesh](https://ko-fi.com/burak_can)**.
+
+Inkling adds the Nodara support (button map, power button handling, screen timing and the octopus) and is
+maintained by **W5KV** of **[Signal Trek](https://github.com/signaltrek)**. It is free and open source under the MIT license.
+Technical notes for developers are in [`variants/nodara`](variants/nodara/README.md).
+
+<details>
+<summary><b>The original mishmesh README</b> (features, other supported radios, building from source)</summary>
 
 <p align="center">
   <img src="mishmesh/docs/img/logo.png" alt="mishmesh" width="420">
@@ -207,3 +323,5 @@ itself, see the upstream repository:
 ## License
 
 MIT, the same as MeshCore.
+
+</details>
