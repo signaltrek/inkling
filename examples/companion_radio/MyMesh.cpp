@@ -1328,6 +1328,24 @@ void MyMesh::uiSeedChannels() {
   }
 #endif
 }
+
+// A channel slot was written by the companion app (CMD_SET_CHANNEL). The on-device
+// Chats list is driven by the message store, not the channel table, so without
+// this a phone-added channel stays hidden until a message arrives on it or the
+// same channel is joined on the device.
+void MyMesh::uiChannelChanged(uint8_t idx, const uint8_t* oldSecret, const uint8_t* newSecret) {
+#ifdef MAX_GROUP_CHANNELS
+  if (!_mm_store) return;
+  bool newEmpty = true;
+  for (int b = 0; b < PUB_KEY_SIZE; b++) if (newSecret[b]) { newEmpty = false; break; }
+  bool keyChanged = !oldSecret || memcmp(oldSecret, newSecret, PUB_KEY_SIZE) != 0;
+  mishmesh::ConvoKey k = mishmesh::channelKey(idx);
+  // Removed, or the slot now holds a different channel: drop the old chat so its
+  // history isn't shown under the new channel's name. A rename keeps the chat.
+  if (keyChanged) _mm_store->deleteConvo(k);
+  if (!newEmpty) _mm_store->ensureChannel(idx);
+#endif
+}
 // [/mishmesh]
 
 bool MyMesh::onContactPathRecv(ContactInfo& contact, uint8_t* in_path, uint8_t in_path_len, uint8_t* out_path, uint8_t out_path_len, uint8_t extra_type, uint8_t* extra, uint8_t extra_len) {
@@ -2435,8 +2453,14 @@ void MyMesh::handleCmdFrame(size_t len) {
     StrHelper::strncpy(channel.name, (char *)&cmd_frame[2], 32);
     memset(channel.channel.secret, 0, sizeof(channel.channel.secret));
     memcpy(channel.channel.secret, &cmd_frame[2 + 32], 16); // NOTE: only 128-bit supported
+    // [mishmesh] Remember the slot's old key so the on-device chat list can follow
+    // a change made from the phone app.
+    ChannelDetails before;
+    bool hadBefore = getChannel(channel_idx, before);
     if (setChannel(channel_idx, channel)) {
       saveChannels();
+      uiChannelChanged(channel_idx, hadBefore ? before.channel.secret : nullptr,
+                       channel.channel.secret);
       writeOKFrame();
     } else {
       writeErrFrame(ERR_CODE_NOT_FOUND); // bad channel_idx
