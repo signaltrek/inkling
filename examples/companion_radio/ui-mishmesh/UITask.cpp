@@ -204,12 +204,12 @@ void UITask::busyTick(void* self) {
 void UITask::drawBootSplash(DisplayDriver* disp) {
   using namespace mishmesh;
   const int gap = 5;   // matches the onboarding Welcome stacking
-  const int blockH = MESHCORE_LOGO_H + gap + MISHMESH_LOGO_H;
+  const int blockH = MESHCORE_LOGO_H + gap + BRAND_LOGO_H;
   const int top = (disp->height() - blockH) / 2;
   disp->drawXbm((disp->width() - MESHCORE_LOGO_W) / 2, top,
                 MESHCORE_LOGO, MESHCORE_LOGO_W, MESHCORE_LOGO_H);
-  disp->drawXbm((disp->width() - MISHMESH_LOGO_W) / 2, top + MESHCORE_LOGO_H + gap,
-                MISHMESH_LOGO, MISHMESH_LOGO_W, MISHMESH_LOGO_H);
+  disp->drawXbm((disp->width() - BRAND_LOGO_W) / 2, top + MESHCORE_LOGO_H + gap,
+                BRAND_LOGO, BRAND_LOGO_W, BRAND_LOGO_H);
 }
 
 void UITask::begin(DisplayDriver* display, SensorManager* sensors, NodePrefs* node_prefs) {

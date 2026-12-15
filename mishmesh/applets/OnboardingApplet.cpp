@@ -222,7 +222,7 @@ void OnboardingApplet::drawCenterButton(Canvas& c, int x, int y, int w, const ch
 
 void OnboardingApplet::drawWelcome(Canvas& c, int x, int y, int w, int h) {
   const int gap = 5;
-  const int blockH = MESHCORE_LOGO_H + gap + MISHMESH_LOGO_H;
+  const int blockH = MESHCORE_LOGO_H + gap + BRAND_LOGO_H;
   const int finalTop = y + 6;
   const int splashTop = y + (h - blockH) / 2;  // where UITask::drawBootSplash left them
 
@@ -232,8 +232,8 @@ void OnboardingApplet::drawWelcome(Canvas& c, int x, int y, int w, int h) {
 
   c.drawXbm(x + (w - MESHCORE_LOGO_W) / 2, _logoTop, MESHCORE_LOGO, MESHCORE_LOGO_W, MESHCORE_LOGO_H,
             DisplayDriver::LIGHT);
-  c.drawXbm(x + (w - MISHMESH_LOGO_W) / 2, _logoTop + MESHCORE_LOGO_H + gap,
-            MISHMESH_LOGO, MISHMESH_LOGO_W, MISHMESH_LOGO_H, DisplayDriver::LIGHT);
+  c.drawXbm(x + (w - BRAND_LOGO_W) / 2, _logoTop + MESHCORE_LOGO_H + gap,
+            BRAND_LOGO, BRAND_LOGO_W, BRAND_LOGO_H, DisplayDriver::LIGHT);
 
   // hold the button back until the logos land, so the first frame matches the splash
   if (!_logoSettling)

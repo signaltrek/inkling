@@ -20,12 +20,12 @@ static int drawOff(Canvas&, const AppletContext&) {
 
 static int drawLogo(Canvas& c, const AppletContext&) {
   const int gap = 5;    // same stacking as UITask::drawBootSplash
-  const int blockH = MESHCORE_LOGO_H + gap + MISHMESH_LOGO_H;
+  const int blockH = MESHCORE_LOGO_H + gap + BRAND_LOGO_H;
   const int top = (c.height() - blockH) / 2;
   c.drawXbm((c.width() - MESHCORE_LOGO_W) / 2, top,
             MESHCORE_LOGO, MESHCORE_LOGO_W, MESHCORE_LOGO_H, DisplayDriver::LIGHT);
-  c.drawXbm((c.width() - MISHMESH_LOGO_W) / 2, top + MESHCORE_LOGO_H + gap,
-            MISHMESH_LOGO, MISHMESH_LOGO_W, MISHMESH_LOGO_H, DisplayDriver::LIGHT);
+  c.drawXbm((c.width() - BRAND_LOGO_W) / 2, top + MESHCORE_LOGO_H + gap,
+            BRAND_LOGO, BRAND_LOGO_W, BRAND_LOGO_H, DisplayDriver::LIGHT);
   return SLEEP_NEVER;
 }
 
