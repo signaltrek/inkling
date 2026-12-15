@@ -128,6 +128,8 @@ your Nodara. When the app asks for a PIN, enter **`123456`**.
 - **The screen keeps its picture when idle.** E-ink holds an image with no power, so the sleep
   screen costs no battery. Change it under *Settings → Display → Sleep screen*.
 - **No speaker?** The Nodara has no buzzer, so new messages and alarms **flash the green light** instead.
+- **Leaving a channel:** in Chats, highlight it, hold **B**, and pick *Delete chat*. That removes the
+  chat and frees the channel's slot. *Clear chat* only empties the messages.
 - **Boxes instead of emoji** are expected. mishmesh's emoji artwork is licensed to its author,
   so builds like this one leave it out.
 
@@ -145,6 +147,7 @@ permanent, and the update mode can't be overwritten, so you can always switch ba
 | No `Nodara` drive appears | Use a different USB cable (it must carry data), and plug straight into the computer, not a hub. |
 | Screen stays blank after updating | Hold power for 5 s to turn it off, then hold it again for 5 s to turn it on. |
 | It acts strangely after coming from Meshtastic | *Settings → System Info → Factory Reset*. Old Meshtastic settings can confuse the first boot. |
+| The MeshCore phone app doesn't list a channel you added | The radio has it. The official app can keep showing an old channel list, and stock mishmesh on other radios does the same. Remove and re-pair the Nodara in the app, or use **MeshCore One**, which lists every channel. |
 | A button does nothing | [Open an issue](https://github.com/signaltrek/inkling/issues) and say which one. |
 
 ---
