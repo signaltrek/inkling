@@ -28,11 +28,15 @@ jobs:
       - name: Build Inkling firmware
         env:
           MISHMESH_VERSION: v1.7.0-inkling
-        run: >
-          /usr/bin/env bash build.sh build-firmware
-          Nodara_companion_radio_ble_mishmesh
-          Nodara_companion_radio_usb_mishmesh
-          Nodara_repeater
+        run: |
+          # The repeater build (unlike *_mishmesh) needs FIRMWARE_VERSION in the
+          # environment; take the MeshCore version the tree already declares.
+          export FIRMWARE_VERSION=$(sed -n 's/^#define FIRMWARE_VERSION "\(.*\)"/\1/p' examples/companion_radio/MyMesh.h)
+          echo "MeshCore base: ${FIRMWARE_VERSION}"
+          /usr/bin/env bash build.sh build-firmware \
+            Nodara_companion_radio_ble_mishmesh \
+            Nodara_companion_radio_usb_mishmesh \
+            Nodara_repeater
 
       - name: Upload firmware
         uses: actions/upload-artifact@v7
