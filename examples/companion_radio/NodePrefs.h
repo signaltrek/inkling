@@ -85,7 +85,10 @@ public:
   int8_t  tz_city_index = -1;    // WorldClock city index (DST source of truth); -1 = custom/fixed (use tz_quarter_hours)
   uint8_t onboarding_state = 0;  // 0=not started, 1=in progress, 2=done (first-boot wizard)
   uint8_t screen_brightness = 0; // mishmesh screen brightness; 0=unset(=High), else level index+1 (Low/Med/High)
-  uint8_t sleep_screen = 0;      // e-ink sleep face; index into mishmesh/core/SleepScreen.h (0 = Screen off)
+#ifndef DEFAULT_SLEEP_SCREEN
+  #define DEFAULT_SLEEP_SCREEN 0   // 0 = Screen off; a board can default to a face (the Nodara: 1 = Logo)
+#endif
+  uint8_t sleep_screen = DEFAULT_SLEEP_SCREEN;   // e-ink sleep face; index into mishmesh/core/SleepScreen.h (0 = Screen off)
   uint8_t sleep_rotation = 0;    // orientation for a face that reads either way; 0 = Auto (follow the screen)
   uint8_t wake_home = 0;         // how long asleep before a wake returns to home; 0=unset(=2m), else index+1 (see WakeHome.h)
   // Written as 1 by savePrefs; still 0 after a load means the file has no "mm"

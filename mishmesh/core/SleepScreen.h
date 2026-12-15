@@ -34,6 +34,12 @@ struct SleepScreen {
 };
 
 static const int SLEEP_SCREEN_COUNT = 3;
+static const int SLEEP_FACE_LOGO = 1;   // index of the Logo face in the table
+
+// The face left on an e-ink panel when the device powers off: the logos with
+// "Powered off" under them, so an off device is never mistaken for a sleeping
+// one. Static - it stays on the glass with no power at all.
+void drawPowerOffFace(Canvas& c);
 
 // Index 0 is the blank face, which is also the default - so unlike the other
 // display prefs this one needs no index+1 sentinel: a zeroed/legacy prefs byte

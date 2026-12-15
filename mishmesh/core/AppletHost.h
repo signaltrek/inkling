@@ -131,6 +131,11 @@ public:
   // Test/inspection accessor for the live held-button snapshot.
   const InputState& ctxInput() const { return _input_state; }
 
+  // Leave the power-off face on an e-ink panel (logos + "Powered off") just
+  // before the device powers down. Blocks until the panel has finished; a
+  // no-op on panels that really go dark (OLED, TFT).
+  void paintPowerOffFace();
+
   // Test/inspection accessor: how many times the sleep face has been painted.
   int sleepPaintsForTest() const { return _sleep_paints; }
 

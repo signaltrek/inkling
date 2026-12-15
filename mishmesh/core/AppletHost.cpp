@@ -369,6 +369,24 @@ void AppletHost::enterSleep(uint32_t now_ms) {
   }
 }
 
+void AppletHost::paintPowerOffFace() {
+  if (_display == nullptr || !_display->isEink()) return;
+  // The logos need the long edge: turn a portrait UI the way the Logo sleep face would.
+  if (_display->supportsOrientation()) {
+    const int target = sleepOrientRotation(SLEEP_FACE_LOGO, SLEEP_ORIENT_AUTO, _ui_rotation);
+    if (target >= 0 && target != _ui_rotation) {
+      _display->setDisplayRotation(target);
+      rebuildCanvas();
+    }
+  }
+  _display->refreshFull();   // a clean, ghost-free image: it stays until the next power-on
+  _display->startFrame(themedColor(DisplayDriver::DARK));
+  if (themeSwapped(DisplayDriver::DARK) == DisplayDriver::LIGHT)
+    _canvas.fillRect(0, 0, _canvas.width(), _canvas.height(), DisplayDriver::DARK);
+  drawPowerOffFace(_canvas);
+  _display->endFrame();
+}
+
 void AppletHost::applySleepRotation() {
   if (_display == nullptr || !_display->supportsOrientation()) return;
   const int target = sleepOrientRotation(_sleep_face, _sleep_orient, _ui_rotation);

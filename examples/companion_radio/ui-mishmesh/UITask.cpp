@@ -534,6 +534,7 @@ void UITask::loop() {
   if (board.powerOffRequested()) {
     _msgStore.saveIndex();
     the_mesh.uiFlushPending();
+    if (_host) _host->paintPowerOffFace();   // e-ink keeps it with the power gone
     board.powerOff();   // does not return
   }
 #endif

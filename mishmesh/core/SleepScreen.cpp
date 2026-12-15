@@ -29,6 +29,21 @@ static int drawLogo(Canvas& c, const AppletContext&) {
   return SLEEP_NEVER;
 }
 
+void drawPowerOffFace(Canvas& c) {
+  const int gap = 5;   // same stacking as the Logo face
+  const int lh = c.fontHeight(fontBody());
+  const int textGap = 9;
+  const int blockH = MESHCORE_LOGO_H + gap + BRAND_LOGO_H + textGap + lh;
+  int top = (c.height() - blockH) / 2;
+  if (top < 0) top = 0;
+  c.drawXbm((c.width() - MESHCORE_LOGO_W) / 2, top,
+            MESHCORE_LOGO, MESHCORE_LOGO_W, MESHCORE_LOGO_H, DisplayDriver::LIGHT);
+  c.drawXbm((c.width() - BRAND_LOGO_W) / 2, top + MESHCORE_LOGO_H + gap,
+            BRAND_LOGO, BRAND_LOGO_W, BRAND_LOGO_H, DisplayDriver::LIGHT);
+  c.drawTextCentered(fontBody(), 0, top + MESHCORE_LOGO_H + gap + BRAND_LOGO_H + textGap,
+                     c.width(), lh, "Powered off", DisplayDriver::LIGHT);
+}
+
 // Node name, unread, link state and battery along the bottom edge.
 static void drawStatusStrip(Canvas& c, const AppletContext& ctx, int y, int h) {
   Canvas strip = c.region(0, y, c.width(), h);
