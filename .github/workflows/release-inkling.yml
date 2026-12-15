@@ -3,13 +3,19 @@ name: Release Inkling Firmware
 permissions:
   contents: write
 
-# Tag a commit `inkling-v<version>` (e.g. inkling-v1.0.0) to build the Radioddity
-# Nodara firmwares and publish a GitHub Release with the .uf2 / .zip files.
+# Publishes a GitHub Release of the Radioddity Nodara firmwares (.uf2 / .zip).
+# Either push a tag `inkling-v<version>` (e.g. inkling-v1.0.0), or run this from
+# the Actions tab with a version: the release then creates the tag itself.
 # Kept apart from mishmesh's own `mishmesh-v*` releases.
 on:
   push:
     tags:
       - 'inkling-v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. v1.0.0 (becomes tag inkling-v1.0.0)'
+        required: true
 
 jobs:
   release:
@@ -21,10 +27,18 @@ jobs:
       - name: Setup Build Environment
         uses: ./.github/actions/setup-build-environment
 
+      - name: Pick version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          # From the tag (inkling-v1.0.0 -> v1.0.0) or the Run workflow input.
+          if [ -n "${INPUT_VERSION}" ]; then V="${INPUT_VERSION}"; else V="${GIT_TAG_VERSION}"; fi
+          case "$V" in v*) ;; *) V="v$V";; esac
+          echo "INKLING_VERSION=$V" >> "$GITHUB_ENV"
+
       - name: Build Inkling firmware
         run: |
-          # GIT_TAG_VERSION is the part after the last '-' (inkling-v1.0.0 -> v1.0.0).
-          export MISHMESH_VERSION="inkling-${GIT_TAG_VERSION}"
+          export MISHMESH_VERSION="inkling-${INKLING_VERSION}"
           # The repeater build needs FIRMWARE_VERSION; use the MeshCore base the tree declares.
           export FIRMWARE_VERSION=$(sed -n 's/^#define FIRMWARE_VERSION "\(.*\)"/\1/p' examples/companion_radio/MyMesh.h)
           /usr/bin/env bash build.sh build-firmware \
@@ -35,7 +49,9 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
-          name: Inkling ${{ env.GIT_TAG_VERSION }} for the Radioddity Nodara
+          tag_name: inkling-${{ env.INKLING_VERSION }}
+          target_commitish: ${{ github.sha }}
+          name: Inkling ${{ env.INKLING_VERSION }} for the Radioddity Nodara
           body_path: variants/nodara/RELEASE_NOTES.md
           generate_release_notes: false
           draft: false
