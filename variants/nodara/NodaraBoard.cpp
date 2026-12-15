@@ -81,7 +81,7 @@ void NodaraBoard::begin() {
   beginPowerMcuLink();
   waitForPowerOnConfirm();
 
-  NRF52BoardDCDC::begin();
+  NRF52Board::begin();   // no DC/DC: see NodaraBoard.h
 
   // Keys: pull-up, active low
   pinMode(PIN_BTN_F1, INPUT_PULLUP);

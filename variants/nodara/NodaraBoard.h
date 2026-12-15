@@ -17,7 +17,12 @@ extern float mishmeshBatteryCalFactor;
 // powerOffRequested(); the UI gets a moment to persist state and then calls
 // powerOff(). If nothing picks the request up (a non-UI build), the board
 // powers off on its own after a grace period.
-class NodaraBoard : public NRF52BoardDCDC {
+//
+// Plain NRF52Board, not NRF52BoardDCDC: like its near-twin the ThinkNode M1,
+// the Nodara has no DC/DC inductor on the nRF's DCC pin (the Nodara team's
+// Meshtastic build never enables it). Turning the DC/DC on without one
+// browns the chip out the moment it switches over - no USB, no screen.
+class NodaraBoard : public NRF52Board {
 public:
   NodaraBoard() : NRF52Board("Nodara_OTA") {}
 
