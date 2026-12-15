@@ -132,9 +132,17 @@ void halt() {
   bool wifi_enabled = false;   // set at boot from prefs; false also when the effective SSID is blank
 #endif
 
+// [nodara] boot milestones on USB serial for the diagnostic build
+#ifdef NODARA_DIAG
+  #define NDIAG(msg) do { Serial.print("[diag "); Serial.print(millis()); Serial.print(" ms] "); Serial.println(msg); Serial.flush(); } while (0)
+#else
+  #define NDIAG(msg) do { } while (0)
+#endif
+
 void setup() {
   Serial.begin(115200);
   board.begin();
+  NDIAG("board.begin done");
 
 #ifdef HAS_EXTERNAL_WATCHDOG
   external_watchdog.begin();
@@ -142,7 +150,9 @@ void setup() {
 
 #ifdef DISPLAY_CLASS
   DisplayDriver* disp = NULL;
+  NDIAG("display.begin ...");
   if (display.begin()) {
+    NDIAG("display.begin returned true, drawing boot splash");
     disp = &display;
     disp->startFrame();
   #ifdef ST7789
@@ -156,10 +166,12 @@ void setup() {
   #endif
   // [/mishmesh]
     disp->endFrame();
+    NDIAG("boot splash sent to panel");
   }
 #endif
 
-  if (!radio_init()) { halt(); }
+  if (!radio_init()) { NDIAG("radio_init FAILED - halting"); halt(); }
+  NDIAG("radio_init ok");
 
   fast_rng.begin(radio_driver.getRngSeed());
 
@@ -293,6 +305,7 @@ void setup() {
 #endif
 
   board.onBootComplete();
+  NDIAG("setup complete");
 }
 
 void loop() {

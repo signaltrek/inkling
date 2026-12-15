@@ -36,6 +36,7 @@ jobs:
           /usr/bin/env bash build.sh build-firmware \
             Nodara_companion_radio_ble_mishmesh \
             Nodara_companion_radio_usb_mishmesh \
+            Nodara_companion_radio_ble_mishmesh_diag \
             Nodara_repeater
 
       - name: Upload firmware

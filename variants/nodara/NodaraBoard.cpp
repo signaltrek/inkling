@@ -83,6 +83,23 @@ void NodaraBoard::begin() {
 
   NRF52Board::begin();   // no DC/DC: see NodaraBoard.h
 
+#ifdef NODARA_DIAG
+  // Give a terminal (screen /dev/cu.usbmodem* 115200) up to 15 s to attach,
+  // flashing the green LED while waiting so a live board is obvious.
+  pinMode(PIN_LED_GREEN, OUTPUT);
+  for (uint32_t t0 = millis(); !Serial && millis() - t0 < 15000; ) {
+    digitalWrite(PIN_LED_GREEN, ((millis() / 250) & 1) ? LED_STATE_ON : !LED_STATE_ON);
+    delay(10);
+  }
+  digitalWrite(PIN_LED_GREEN, !LED_STATE_ON);
+  Serial.println();
+  Serial.println("=== Inkling diag ===");
+  Serial.print("RESETREAS=0x"); Serial.println(s_resetReason, HEX);
+  Serial.print("power MCU confirm: ");
+  Serial.println(_powerOnConfirmMs ? "yes" : (s_resetReason ? "skipped (warm boot)" : "NONE"));
+  Serial.flush();
+#endif
+
   // Keys: pull-up, active low
   pinMode(PIN_BTN_F1, INPUT_PULLUP);
   pinMode(PIN_BTN_F2, INPUT_PULLUP);

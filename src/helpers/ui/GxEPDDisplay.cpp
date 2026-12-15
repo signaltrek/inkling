@@ -32,14 +32,27 @@ ColorVal UIColor::popup_bkg = GxEPD_WHITE;
 ColorVal UIColor::popup_txt = GxEPD_BLACK;
 ColorVal UIColor::corp_blue = GxEPD_BLACK;
 
+// Reset pulse length handed to GxEPD2. 2 ms suits panels with Waveshare's
+// "clever" reset circuit; plain panels such as the Nodara's want 10 ms.
+#ifndef EINK_RESET_MS
+  #define EINK_RESET_MS 2
+#endif
+
 bool GxEPDDisplay::begin() {
+#ifdef PIN_DISPLAY_POWER
+  // Panels behind their own LDO: make sure it is on and settled before the
+  // first command (the Nodara team's firmware waits 50 ms here).
+  pinMode(PIN_DISPLAY_POWER, OUTPUT);
+  digitalWrite(PIN_DISPLAY_POWER, DISPLAY_POWER_ON);
+  delay(50);
+#endif
   display.epd2.selectSPI(SPI1, SPISettings(4000000, MSBFIRST, SPI_MODE0));
 #ifdef ESP32
   SPI1.begin(PIN_DISPLAY_SCLK, PIN_DISPLAY_MISO, PIN_DISPLAY_MOSI, PIN_DISPLAY_CS);
 #else
   SPI1.begin();
 #endif
-  display.init(115200, true, 2, false);
+  display.init(115200, true, EINK_RESET_MS, false);
   display.setRotation(EINK_ROTATION(_rotation));   // [mishmesh] honour a turned panel
   setTextSize(1);  // Default to size 1
 
