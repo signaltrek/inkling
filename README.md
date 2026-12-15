@@ -84,15 +84,18 @@ while it's in update mode. That's normal.
   <tr valign="top">
     <td>Open File Explorer and drag the <code>.uf2</code> file onto the <b>Nodara</b> drive.</td>
     <td>Drag the file onto the <b>Nodara</b> drive in your file manager, or run<br><code>cp ~/Downloads/Nodara_*.uf2 /media/$USER/Nodara/</code></td>
-    <td>Finder often shows a scary but harmless error here, so use <b>Terminal</b> instead:<br><code>cp ~/Downloads/Nodara_*.uf2 /Volumes/Nodara/</code></td>
+    <td>Drag the file onto the <b>Nodara</b> drive in Finder, as usual. Finder will probably show <i>"Error code -36"</i> or <i>"Disk not ejected properly"</i>. <b>Ignore it</b>: see the note below.<br><br>Prefer Terminal? <code>cp ~/Downloads/Nodara_*.uf2 /Volumes/Nodara/</code> does the same thing.</td>
   </tr>
 </table>
 
 The drive **disappears by itself** a moment later. That's the Nodara restarting with the new firmware.
 
-> **Saw an error?** On a Mac you'll probably see *"Input/output error"*, *"Device not configured"* or
-> *"Error code -36"*. These are expected. The Nodara restarted before the computer
-> finished tidying up. The update worked.
+> **Mac users: the error is normal, the update worked.** The Nodara restarts the instant the
+> last byte of firmware arrives. Finder isn't quite done at that moment (it still wants to save a
+> little hidden file information), so it reports *"Error code -36"*, *"Disk not ejected properly"*
+> or, in Terminal, *"Input/output error"* / *"Device not configured"*. Many other mesh boards
+> pause briefly before restarting, which is why you may never have seen this before. If the
+> drive disappeared and the octopus shows up, you're done.
 
 ### Step 4 · Set it up
 

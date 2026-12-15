@@ -14,7 +14,7 @@ Inkling is [mishmesh](https://github.com/burakcan/MeshCore-mishmesh), the standa
 1. **Keep a way back.** Save the stock Meshtastic `.uf2` for the Nodara. The bootloader isn't touched, so you can always copy that file back on.
 2. **Enter bootloader mode.** With the Nodara off, hold **A**, then hold **Power** for about 5 seconds. Connect USB and a drive named `Nodara` appears.
 3. **Copy the `.uf2` onto that drive.** The device reboots as soon as the copy finishes.
-   - **macOS:** use Terminal: `cp <file>.uf2 /Volumes/Nodara/`. The copy ends with an "Input/output error" or "Device not configured" message. That is normal: it is the device rebooting after a good write.
+   - **macOS:** drag and drop in Finder works. Finder will likely report "Error code -36" or "Disk not ejected properly". That is normal: the Nodara restarts the instant the copy finishes, before Finder is done. Terminal (`cp <file>.uf2 /Volumes/Nodara/`) shows the same thing as "Input/output error".
 4. **Coming from Meshtastic?** If the first boot misbehaves, run *Settings → System Info → Factory Reset*.
 
 ## Notes
