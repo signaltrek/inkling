@@ -32,7 +32,7 @@ void PathHashApplet::onStart(AppletContext& ctx) {
 
 void PathHashApplet::InfoHeader::draw(Canvas& c, int x, int y, int w, int h) {
   (void)h;
-  c.drawTextWrapped(fontBody(), x + 2, y, w - 4, text, DisplayDriver::LIGHT);
+  c.drawTextWrapped(fontBody(), x + 2, y, wrapW > 0 ? wrapW : w - 4, text, DisplayDriver::LIGHT);
 }
 
 int PathHashApplet::onRender(Canvas& c) {
@@ -43,7 +43,11 @@ int PathHashApplet::onRender(Canvas& c) {
   _bar.draw(c, 0, 0, w, barH);
 
   _info.text = INFO;
-  _lastCaptionH = c.measureTextWrapped(fontBody(), w - 4, INFO);
+  // Wrap at a width that still fits once the list shows its 4 px scrollbar
+  // (the header is then handed w - 4). Measuring at w - 4 but drawing at w - 8
+  // could add a line, which then overlapped the first option.
+  _info.wrapW = w - 8;
+  _lastCaptionH = c.measureTextWrapped(fontBody(), _info.wrapW, INFO);
   _list.setHeader(&_info, _lastCaptionH);
   int y = barH + 1;
   _lastBodyH = h - y;

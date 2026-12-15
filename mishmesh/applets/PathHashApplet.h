@@ -35,6 +35,7 @@ private:
   class InfoHeader : public Widget {
   public:
     const char* text = nullptr;
+    int wrapW = 0;   // wrap width, fixed per render so draw matches the measure
     void draw(Canvas& c, int x, int y, int w, int h) override;
   };
 
